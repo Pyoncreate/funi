@@ -16,7 +16,7 @@
             --pink-light: #f8e7e9;
             --pink-pale: #fff4f2;
             --brown: #806d64;
-            --brorn-light: #a28e85;
+            --brown-light: #a28e85;
             --cream: #fffaf5;
             --white: #ffffff;
         }
@@ -84,6 +84,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
         }
 
         .memory-title {
@@ -103,10 +104,10 @@
         /*スタート画面*/
         .start-panel {
             width: min(100%, 580px);
-            margin: auto;
+            margin: 18px auto;
             padding: clamp(20px, 4vh, 38px);
             background: rgba(255, 255, 255, .9);
-            border: 1px solid, rgba(255, 255, 255, .9);
+            border: 1px solid rgba(255, 255, 255, .9);
             border-radius: 28px;
             box-shadow: 0 14px 40px rgba(160, 120, 120, .10);
             text-align: center;
@@ -239,6 +240,7 @@
 
         .memory-card {
             position: relative;
+            width: 100%;
             aspect-ratio: 1/1;
             min-width: 0;
             border: none;
@@ -257,7 +259,7 @@
         }
 
         .memory-card.is-open .card-inner,
-        .memory-card.is-matched.card-inner {
+        .memory-card.is-matched .card-inner {
             transform: rotateY(180deg);
         }
 
@@ -281,7 +283,7 @@
             transition: background .2s;
         }
 
-        .memory-card:hover:not(.is-open):not(.is-matched).card-front {
+        .memory-card:hover:not(.is-open):not(.is-matched) .card-front {
             background: #fbe8eb;
         }
 
@@ -299,7 +301,7 @@
             object-fit: contain;
         }
 
-        .memory-card.is-matched.card-back {
+        .memory-card.is-matched .card-back {
             border-color: #d9c5a9;
             background: #fffaf0;
             box-shadow: 0 0 0 3px rgba(218, 193, 155, .15);
@@ -447,7 +449,7 @@
                 margin-bottom: 4px;
             }
 
-            .memory-titile {
+            .memory-title {
                 font-size: 22px;
                 margin: 0;
             }
@@ -492,108 +494,106 @@
 
         <header class="memory-header">
             <span class="memory-logo">FUNI MEMORY GAME</span>
-            <a href="..index.html#play" class="memory-home">
+            <a href="../index.html#play" class="memory-home">
                 ←　もどる
             </a>
         </header>
 
         <section class="memory-content">
 
-            <h1 class="memory-content">
+            <h1 class="memory-title">ふにの絵合わせ</h1>
+            <p class="memory-description">
+                同じ絵柄のふにを見つけてね
+            </p>
 
-                <h1 class="memory-title">ふにの絵合わせ</h1>
-                <p class="memory-description">
-                    同じ絵柄のふにを見つけてね
+            <!-- スタート画面 -->
+            <section class="start-panel" id="startPanel">
+
+                <div class="start-decoration">
+                    <div class="decoration-card">♡</div>
+                    <div class="decoration-card">✿</div>
+                    <div class="decoration-card">☆</div>
+                </div>
+
+                <h2>ふにとあそぼう</h2>
+
+                <p>
+                    カードを2枚めくってみよう。<br>
+                    おなじ絵柄がそろったら大成功！
                 </p>
 
-                <!-- スタート画面 -->
-                <section class="start-panel" id="startPanel">
+                <button class="memory-button" id="memoryStart">
+                    あそんでみる ♡
+                </button>
 
-                    <div class="start-decoration">
-                        <div class="decoration-card">♡</div>
-                        <div class="decoration-card">✿</div>
-                        <div class="decoration-card">☆</div>
+            </section>
+
+            <!-- ゲーム画面 -->
+            <section class="game-area" id="gameArea">
+
+                <div class="game-status">
+
+                    <div class="status-item">
+                        <span class="status-label">そろえたペア</span>
+                        <span class="status-value" id="pairCount">0 / 6</span>
                     </div>
 
-                    <h2>ふにとあそぼう</h2>
+                    <div class="status-item">
+                        <span class="status-label">チャレンジ回数</span>
+                        <span class="status-value" id="moveCount">0</span>
+                    </div>
 
-                    <p>
-                        カードを2枚めくってみよう。<br>
-                        おなじ絵柄がそろったら大成功！
-                    </p>
+                    <div class="status-item">
+                        <span class="status-label">タイム</span>
+                        <span class="status-value" id="timer">00:00</span>
+                    </div>
 
-                    <button class="memory-button" id="memoryStart">
-                        あそんでみる ♡
+                </div>
+
+                <div class="memory-board" id="memoryBoard"></div>
+
+                <p class="game-message" id="gameMessage">
+                    同じ絵柄をそろえてね！
+                </p>
+
+                <div class="game-controls">
+                    <button class="sub-button" id="restartButton">
+                        ↻ もう一度
                     </button>
+                </div>
 
-                </section>
+            </section>
 
-                <!-- ゲーム画面 -->
-                <section class="game-area" id="gameArea">
+            <!-- クリア画面 -->
+            <section class="clear-panel" id="clearPanel">
 
-                    <div class="game-status">
+                <div class="clear-icon">♡ ✨ ♡</div>
 
-                        <div class="status-item">
-                            <span class="status-label">そろえたペア</span>
-                            <span class="status-value" id="pairCount">0 / 6</span>
-                        </div>
+                <h2>ぜんぶそろったね！</h2>
 
-                        <div class="status-item">
-                            <span class="status-label">チャレンジ回数</span>
-                            <span class="status-value" id="moveCount">0</span>
-                        </div>
+                <p>
+                    すごいね！ふにといっしょに大成功！
+                </p>
 
-                        <div class="status-item">
-                            <span class="status-label">タイム</span>
-                            <span class="status-value" id="timer">00:00</span>
-                        </div>
+                <div class="clear-result">
 
+                    <div>
+                        <span class="status-label">チャレンジ回数</span>
+                        <strong id="finalMoves">0</strong>
                     </div>
 
-                    <div class="memory-board" id="memoryBoard"></div>
-
-                    <p class="game-message" id="gameMessage">
-                        同じ絵柄をそろえてね！
-                    </p>
-
-                    <div class="game-controls">
-                        <button class="sub-button" id="restartButton">
-                            ↻ もう一度
-                        </button>
+                    <div>
+                        <span class="status-label">タイム</span>
+                        <strong id="finalTime">00:00</strong>
                     </div>
 
-                </section>
+                </div>
 
-                <!-- クリア画面 -->
-                <section class="clear-panel" id="clearPanel">
+                <button class="memory-button" id="playAgainButton">
+                    もう一度あそぶ ♡
+                </button>
 
-                    <div class="clear-icon">♡ ✨ ♡</div>
-
-                    <h2>ぜんぶそろったね！</h2>
-
-                    <p>
-                        すごいね！ふにといっしょに大成功！
-                    </p>
-
-                    <div class="clear-result">
-
-                        <div>
-                            <span class="status-label">チャレンジ回数</span>
-                            <strong id="finalMoves">0</strong>
-                        </div>
-
-                        <div>
-                            <span class="status-label">タイム</span>
-                            <strong id="finalTime">00:00</strong>
-                        </div>
-
-                    </div>
-
-                    <button class="memory-button" id="playAgainButton">
-                        もう一度あそぶ ♡
-                    </button>
-
-                </section>
+            </section>
 
         </section>
 

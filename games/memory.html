@@ -230,7 +230,7 @@
         /*カードボード*/
 
         .memory-board {
-            width: min(100% 650px);
+            width: min(100%, 650px);
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: clamp(7px, 1.5vw, 13px);
@@ -240,6 +240,7 @@
 
         .memory-card {
             position: relative;
+            width: 100%;
             aspect-ratio: 1/1;
             min-width: 0;
             border: none;

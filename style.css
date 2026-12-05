@@ -699,16 +699,15 @@ img {
 /* ゲームの準備中エリア */
 
 .game-image {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    color: #e8b6bd;
-    font-size: 40px;
+    background-color: #fffaf5;
 }
 
-.game-image span:nth-child(2) {
-    font-size: 55px;
+.game-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 .coming-card {
@@ -909,7 +908,7 @@ img {
     max-width: 680px;
     margin: 24px auto 0;
     font-size: 14px;
-    line-height: 2;
+    line-height: 2.2;
     text-align: center;
     color: var(--text);
 }

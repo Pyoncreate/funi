@@ -26,33 +26,42 @@
         }
 
         body {
-            margin: 0;
-            min-height: 100vh;
-            min-height: 100svh;
+            body {
+                margin: 0;
+                width: 100%;
+                height: 100vh;
+                height: 100svh;
+                min-height: 0;
 
-            display: flex;
-            flex-direction: column;
+                display: flex;
+                flex-direction: column;
 
-            background:
-                radial-gradient(circle at 15% 15%, #fffafa 0, transparent 35%),
-                radial-gradient(circle at 85% 85%, #f9e5e8 0, transparent 35%),
-                var(--pink-pale);
+                background:
+                    radial-gradient(circle at 15% 15%, #fffafa 0, transparent 35%),
+                    radial-gradient(circle at 85% 85%, #f9e5e8 0, transparent 35%),
+                    var(--pink-pale);
 
-            color: var(--brown);
-            font-family: "Noto Sans JP", sans-serif;
+                color: var(--brown);
+                font-family: "Noto Sans JP", sans-serif;
 
-            overflow-x: hidden;
-            overflow-y: auto;
+                overflow: hidden;
+            }
         }
 
         .memory-page {
+            position: relative;
+            z-index: 1;
+
             width: 100%;
-            min-height: 100vh;
-            min-height: 100svh;
-            padding: 18px 24px 12px;
+            flex: 1 1 auto;
+            min-height: 0;
+
+            padding: 8px 24px;
+
             display: flex;
             flex-direction: column;
             align-items: center;
+            overflow: hidden;
         }
 
         /*へっだー*/
@@ -494,66 +503,41 @@
             }
         }
 
-        /* =================================
-   共通ヘッダー・フッターとのレイアウト調整
-================================= */
-
-        body {
-            min-height: 100svh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* ゲーム本体 */
-        .memory-page {
-            flex: 1;
-            min-height: 0;
-            min-height: 0;
+        /* 共通ヘッダー */
+        .site-header {
+            position: relative;
+            z-index: 10;
+            flex: 0 0 auto;
         }
 
         /* 共通フッター */
         .memory-footer {
-            flex-shrink: 0;
-            padding: 8px 16px;
+            position: relative;
+            z-index: 10;
+            flex: 0 0 auto;
+            width: 100%;
+            padding: 6px 12px;
+            text-align: center;
         }
 
         .memory-footer p {
-            margin: 0 0 4px;
-            font-size: 12px;
+            margin: 0 0 3px;
+            font-size: 11px;
         }
 
         .memory-footer small {
             font-size: 10px;
         }
 
-        /* ヘッダーを最前面に配置 */
-        .site-header {
-            position: relative;
-            z-index: 1000;
-            flex-shrink: 0;
-        }
+        /* スマートフォン */
+        @media (max-width: 600px) {
+            .memory-page {
+                padding: 6px 12px;
+            }
 
-        .site-header a {
-            position: relative;
-            z-index: 1001;
-            pointer-events: auto;
-        }
-
-        /* ゲーム本体 */
-        .memory-page {
-            position: relative;
-            z-index: 1;
-            flex: 1 0 auto;
-            min-height: 0;
-        }
-
-        /* フッター */
-        .memory-footer {
-            position: relative;
-            z-index: 2;
-            flex-shrink: 0;
-            width: 100%;
-            padding: 8px 16px;
+            .memory-footer {
+                padding: 5px 8px;
+            }
         }
     </style>
 
@@ -564,14 +548,14 @@
 <body>
     <header class="site-header">
 
-        <a href="..index.html" class="site-logo">
+        <a href="../" class="site-logo">
             ふに
         </a>
 
         <nav class="site-nav" aria-label="サイト内メニュー">
-            <a href="..index.html#about">ふにとは</a>
-            <a href="..index.html#play">ふにとあそぼう</a>
-            <a href="..index.html#stickers">LINEスタンプ</a>
+            <a href="https://pyoncreate.github.io/funi/#about">ふにとは</a>
+            <a href="https://pyoncreate.github.io/funi/#play">ふにとあそぼう</a>
+            <a href="https://pyoncreate.github.io/funi/#stickers">LINEスタンプ</a>
         </nav>
 
     </header>

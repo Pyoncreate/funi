@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>ふにの絵合わせ｜FUNI MEMORY GAME</title>
-    <meta name="description content=" ふわふわなふにと遊ぶ、かわいい絵合わせゲーム">
+    <meta name="description" content=" ふわふわなふにと遊ぶ、かわいい絵合わせゲーム">
 
     <link rel="stylesheet" href="../css/style.css">
 
@@ -484,20 +484,63 @@
                 height: 65px;
             }
         }
+
+        /* =================================
+   共通ヘッダー・フッターとのレイアウト調整
+================================= */
+
+        body {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ゲーム本体 */
+        .memory-page {
+            flex: 1;
+            min-height: 0;
+            min-height: 0;
+        }
+
+        /* 共通フッター */
+        .memory-footer {
+            flex-shrink: 0;
+            padding: 8px 16px;
+        }
+
+        .memory-footer p {
+            margin: 0 0 4px;
+            font-size: 12px;
+        }
+
+        .memory-footer small {
+            font-size: 10px;
+        }
     </style>
+
+
 
 </head>
 
 <body>
+    <header class="site-header">
+
+        <a href="..index.html" class="site-logo">
+            ふに
+        </a>
+
+        <nav class="site-nav" aria-label="サイト内メニュー">
+            <a href="..index.html#about">ふにとは</a>
+            <a href="..index.html#play">ふにとあそぼう</a>
+            <a href="..index.html#stickers">LINEスタンプ</a>
+        </nav>
+
+    </header>
+
 
     <main class="memory-page">
 
-        <header class="memory-header">
-            <span class="memory-logo">FUNI MEMORY GAME</span>
-            <a href="../index.html#play" class="memory-home">
-                ←　もどる
-            </a>
-        </header>
+
 
         <section class="memory-content">
 
@@ -598,6 +641,12 @@
         </section>
 
     </main>
+
+    <!-- 共通フッター -->
+    <footer class="footer memory-footer">
+        <p>ふわふわ、のんびり。ふにの暮らし。</p>
+        <small>&copy; 2026 pyoncreate</small>
+    </footer>
 
     <script>
         const images = [

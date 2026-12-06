@@ -949,16 +949,23 @@
 
  /* カードの配置：PC */
  .memory-board {
-     height: min(48svh, 390px);
      width: min(100%, 650px);
+     height: auto;
      flex: 0 1 auto;
-     grid-template-rows: repeat(3, minmax(0, 1fr));
+
+     display: grid;
+     grid-template-rows: repeat(4, minmax(0, 1fr));
+     grid-template-rows: repeat(3, auto);
+
+     gap: clamp(7px, 1.5vw, 13px);
      margin: 0 auto;
  }
 
  .memory-card {
-     aspect-ratio: auto;
+     width: 100%;
+     aspect-ratio: 1/1;
      min-height: 0;
+     position: relative;
  }
 
  /* フッター */
@@ -987,17 +994,33 @@
      }
 
      .memory-board {
-         height: min(46svh, 360px);
+         width: min(100%, 650px);
+         height: auto;
+         max-height: none;
          grid-template-columns: repeat(3, minmax(0, 1fr));
-         grid-template-rows: repeat(4, minmax(0, 1fr));
-         gap: 7px;
+         grid-template-rows: repeat(4, auto(0, 1fr));
+         gap: 8px;
      }
 
      .memory-card {
-         aspect-ratio: auto;
+         aspect-ratio: 1/1;
      }
 
      .memory-footer {
          padding: 5px 8px;
      }
+ }
+
+ /* ゲーム下部のコメントと操作ボタン */
+ .game-message {
+     flex: 0 0 auto;
+     min-height: 25px;
+     margin: 8px 0 5px;
+     position: relative;
+     z-index: 1;
+ }
+
+ .game-controls {
+     flex: 0 0 auto;
+     margin: 3px 0 5px;
  }

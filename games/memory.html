@@ -26,27 +26,26 @@
         }
 
         body {
-            body {
-                margin: 0;
-                width: 100%;
-                height: 100vh;
-                height: 100svh;
-                min-height: 0;
+            margin: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            min-height: 0;
 
-                display: flex;
-                flex-direction: column;
+            display: flex;
+            flex-direction: column;
 
-                background:
-                    radial-gradient(circle at 15% 15%, #fffafa 0, transparent 35%),
-                    radial-gradient(circle at 85% 85%, #f9e5e8 0, transparent 35%),
-                    var(--pink-pale);
+            background:
+                radial-gradient(circle at 15% 15%, #fffafa 0, transparent 35%),
+                radial-gradient(circle at 85% 85%, #f9e5e8 0, transparent 35%),
+                var(--pink-pale);
 
-                color: var(--brown);
-                font-family: "Noto Sans JP", sans-serif;
+            color: var(--brown);
+            font-family: "Noto Sans JP", sans-serif;
 
-                overflow: hidden;
-            }
+            overflow: hidden;
         }
+
 
         .memory-page {
             position: relative;
@@ -568,7 +567,7 @@
         <section class="memory-content">
 
             <h1 class="memory-title">ふにの絵合わせ</h1>
-            <p class="memory-description">
+            <p class="memory-description" id="memoryDescription">
                 同じ絵柄のふにを見つけてね
             </p>
 
@@ -694,6 +693,7 @@
         const pairCount = document.getElementById("pairCount");
         const moveCount = document.getElementById("moveCount");
         const timer = document.getElementById("timer");
+        const memoryDescription = document.getElementById("memoryDescription");
 
         let firstCard = null;
         let secondCard = null;
@@ -727,6 +727,7 @@
             startPanel.style.display = "none";
             clearPanel.classList.remove("active");
             gameArea.classList.add("active");
+            memoryDescription.style.display = "none";
 
             const cards = [...images, ...images];
 
@@ -848,6 +849,7 @@
 
             gameArea.classList.remove("active");
             clearPanel.classList.add("active");
+            memoryDescription.style.display = "none";
 
             document.getElementById("finalMoves").textContent = moves;
             document.getElementById("finalTime").textContent =

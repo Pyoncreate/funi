@@ -14,22 +14,29 @@
 
 <body>
 
-    <!-- ファーストビュー -->
-    <header class="hero">
-        <img src="images/funi-pocket.png" alt="ひとのぽけっとでぬくぬくしているふに" class="hero-img">
-        <nav class="hero-nav" aria-label="サイト内メニュー">
-            <a href="#about">ふにとは？</a>
+    <!--サイト上部ナビゲーション-->
+    <header class="site-header">
+
+        <a href="index.html" class="site-logo">
+            ふに
+        </a>
+
+        <nav class="site-nav" aria-label="サイト内メニュー">
+            <a href="#about">ふにとは</a>
             <a href="#play">ふにとあそぼう</a>
             <a href="#stickers">LINEスタンプ</a>
         </nav>
 
-
     </header>
+    <!-- ファーストビュー -->
+    <section class="hero">
+        <img src="images/funi-pocket.png" alt="ひとのぽけっとでぬくぬくしているふに" class="hero-img">
+    </section>
 
     <main>
 
         <!-- ふにについて -->
-        <section class="section about" id="about">
+        <section class="section about fade-in" id="about">
 
             <!--ふにの画像-->
             <img src="images/funi-pocket.png" alt="ひとのぽけっとでぬくぬくしているふに" class="about-img">
@@ -61,7 +68,7 @@
         </section>
 
         <!-- ふにとあそぼう -->
-        <section class="section play" id="play">
+        <section class="section play fade-in" id="play">
 
             <p class="section-label">PLAY WITH FUNI</p>
             <h2>ふにとあそぼう</h2>
@@ -112,7 +119,7 @@
 
 
         <!-- LINEスタンプ -->
-        <section class="section stickers" id="stickers">
+        <section class="section stickers fade-in" id="stickers">
 
             <p class="section-label">LINE STICKERS</p>
             <h2>ふにのLINEスタンプ</h2>
@@ -171,6 +178,24 @@
     <a href="#" class="back-to-top" aria-label="ページのトップへ戻る">
         ↑トップへ戻る
     </a>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".fade-in").forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+
 
 </body>
 

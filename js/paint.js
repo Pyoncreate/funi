@@ -49,10 +49,10 @@
     const MAX_SIDE = 1200;
 
     // 「線」とみなす濃さ(0〜1)。線が細い・うすいぬりえで塗れないときは小さくします
-    const INK_THRESHOLD = 0.35;
+    const INK_THRESHOLD = 0.25;
 
     // 線の近くをタップしたとき、どこまでの距離(px)で近くの領域を探すか
-    const SEARCH_RADIUS = 8;
+    const SEARCH_RADIUS = 4;
 
 
     /* =========================================================
@@ -207,28 +207,49 @@
     ========================================================= */
 
     // タップした場所(または、そのすぐ近く)の領域番号を返す
+
     function findLabel(state, x, y) {
         const w = state.w;
         const h = state.h;
         const labels = state.labels;
-        if (x < 0 || y < 0 || x >= w || y >= h) return 0;
-        if (labels[y * w + x]) return labels[y * w + x];
 
-        // 線の上をタップしたときは、近くの領域を探す
-        for (let r = 1; r <= SEARCH_RADIUS; r++) {
-            for (let dy = -r; dy <= r; dy++) {
-                for (let dx = -r; dx <= r; dx++) {
-                    if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
-                    const nx = x + dx;
-                    const ny = y + dy;
-                    if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-                    const label = labels[ny * w + nx];
-                    if (label) return label;
+        if (x < 0 || y < 0 || x >= w || y >= h) return 0;
+
+        // クリック位置が塗れる領域なら、そのまま選択
+        const clickedLabel = labels[y * w + x];
+        if (clickedLabel) return clickedLabel;
+
+        // 線の上をクリックした場合、最も近い領域を探す
+        let nearestLabel = 0;
+        let minDistance = Infinity;
+
+        for (let dy = -SEARCH_RADIUS; dy <= SEARCH_RADIUS; dy++) {
+            for (let dx = -SEARCH_RADIUS; dx <= SEARCH_RADIUS; dx++) {
+                const distance = dx * dx + dy * dy;
+
+                if (distance === 0 || distance > SEARCH_RADIUS * SEARCH_RADIUS) {
+                    continue;
+                }
+
+                if (distance > minDistance) continue;
+
+                const nx = x + dx;
+                const ny = y + dy;
+
+                if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+
+                const label = labels[ny * w + nx];
+
+                if (label && distance < minDistance) {
+                    minDistance = distance;
+                    nearestLabel = label;
                 }
             }
         }
-        return 0;
+
+        return nearestLabel;
     }
+
 
     function onCanvasClick(e) {
         if (!current) return;

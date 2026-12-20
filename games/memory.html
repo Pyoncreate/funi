@@ -14,119 +14,109 @@
         :root {
             --pink: #e8b9c1;
             --pink-light: #f8e7e9;
-            --pink-pale: #fff4f2;
+            --pink-pale: #fff7f5;
             --brown: #806d64;
             --brown-light: #a28e85;
             --cream: #fffaf5;
-            --white: #ffffff;
         }
 
-        * {
-            box-sizing: border-box;
+        * { box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            height: 100svh;
+            min-height: 0;
+            margin: 0;
+            overflow: hidden !important;
         }
 
         body {
-            margin: 0;
-            width: 100%;
-            height: 100vh;
-            height: 100svh;
-            min-height: 0;
-
             display: flex;
             flex-direction: column;
-
             background:
                 radial-gradient(circle at 15% 15%, #fffafa 0, transparent 35%),
                 radial-gradient(circle at 85% 85%, #f9e5e8 0, transparent 35%),
                 var(--pink-pale);
-
             color: var(--brown);
             font-family: "Noto Sans JP", sans-serif;
-
-            overflow: hidden;
         }
 
+        /* サイト共通ヘッダー・フッター */
+        .site-header {
+            position: relative;
+            z-index: 2;
+            flex: 0 0 auto;
+        }
 
+        .memory-footer {
+            position: relative;
+            z-index: 2;
+            flex: 0 0 auto;
+            width: 100%;
+            padding: 8px 10px;
+            text-align: center;
+            background: rgba(255, 250, 247, .92);
+        }
+
+        .memory-footer p { margin: 0 0 3px; font-size: 11px; }
+        .memory-footer small { font-size: 10px; }
+
+        /* ゲーム全体 */
         .memory-page {
             position: relative;
             z-index: 1;
-
-            width: 100%;
-            flex: 1 1 auto;
-            min-height: 0;
-
-            padding: 8px 24px;
-
             display: flex;
+            flex: 1 1 0;
             flex-direction: column;
             align-items: center;
-            overflow: hidden;
-        }
-
-        /*へっだー*/
-        .memory-header {
             width: 100%;
-            max-width: 900px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
+            min-height: 0;
+            padding: 8px 16px;
+            overflow: hidden !important;
         }
-
-        .memory-logo {
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            color: #c98791;
-        }
-
-        .memory-home {
-            font-size: 13px;
-            color: var(--brown-light);
-            text-decoration: none;
-            transition: color .2s;
-        }
-
-        .memory-home:hover {
-            color: var(--pink);
-        }
-
-        /*メイン*/
 
         .memory-content {
-            width: 100%;
-            max-width: 900px;
-            flex: 1;
-            min-height: 0;
             display: flex;
+            flex: 1 1 auto;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
+            width: 100%;
+            max-width: 900px;
+            min-height: 0;
         }
 
         .memory-title {
-            font-size: clamp(22px, 3vw, 30px);
-            margin: 4px 0 5px;
+            flex: 0 0 auto;
+            margin: 4px 0 3px;
             color: var(--brown);
+            font-size: clamp(22px, 2.5vw, 30px);
             font-weight: 800;
-        }
-
-        .memory-description {
-            margin: 0 0 15px;
-            color: var(--brown-light);
-            font-size: 13px;
+            line-height: 1.35;
+            letter-spacing: .04em;
             text-align: center;
         }
 
-        /*スタート画面*/
+        .memory-description {
+            flex: 0 0 auto;
+            margin: 0 0 10px;
+            color: var(--brown-light);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* スタート画面 */
         .start-panel {
-            width: min(100%, 580px);
-            margin: 18px auto;
-            padding: clamp(20px, 4vh, 38px);
-            background: rgba(255, 255, 255, .9);
-            border: 1px solid rgba(255, 255, 255, .9);
-            border-radius: 28px;
-            box-shadow: 0 14px 40px rgba(160, 120, 120, .10);
+            width: min(100%, 540px);
+            max-height: 100%;
+            margin: auto;
+            padding: clamp(16px, 3vh, 30px);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 26px;
+            background: rgba(255,255,255,.88);
+            box-shadow: 0 10px 32px rgba(160,120,120,.08);
             text-align: center;
         }
 
@@ -135,133 +125,115 @@
             justify-content: center;
             align-items: center;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .decoration-card {
-            width: 66px;
-            height: 82px;
-            border-radius: 15px;
-            background: linear-gradient(145deg, #fff, #f8e3e7);
-            border: 1px solid #f0d6da;
-            box-shadow: 0 6px 12px rgba(160, 120, 120, .10);
             display: flex;
+            width: 58px;
+            height: 72px;
             align-items: center;
             justify-content: center;
+            border: 1px solid #f0d6da;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #fff, #f8e3e7);
+            box-shadow: 0 5px 10px rgba(160,120,120,.08);
             color: #d9aeb6;
-            font-size: 27px;
+            font-size: 25px;
         }
 
-        .decoration-card:nth-child(1) {
-            transform: rotate(-9deg);
-        }
+        .decoration-card:nth-child(1) { transform: rotate(-8deg); }
+        .decoration-card:nth-child(2) { transform: translateY(-6px); }
+        .decoration-card:nth-child(3) { transform: rotate(8deg); }
 
-        .decoration-card:nth-child(2) {
-            transform: translateY(-8px);
-            background: #fffaf5;
-        }
-
-        .decoration-card:nth-child(3) {
-            transform: rotate(9deg);
-        }
-
-        .start-panel h2 {
-            font-size: clamp(20px, 3vw, 26px);
-            margin: 0 0 10px;
-        }
-
+        .start-panel h2 { margin: 0 0 8px; font-size: 23px; }
         .start-panel p {
+            margin: 0 0 18px;
             color: var(--brown-light);
             font-size: 13px;
-            line-height: 1.9;
-            margin: 0 0 23px;
+            line-height: 1.8;
         }
 
-        /*ボタン*/
+        /* ボタン */
         .memory-button {
-            border: none;
+            padding: 12px 32px;
+            border: 0;
             border-radius: 50px;
-            padding: 14px 38px;
             background: linear-gradient(135deg, #edc5cc, #e5adb9);
+            box-shadow: 0 5px 13px rgba(210,155,165,.18);
             color: #765e5b;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 6px 15px rgba(210, 155, 165, .22);
-            transition: transform .2s, box-shadow .2s;
         }
+        .memory-button:active { transform: scale(.97); }
 
-        .memory-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 9px 20px rgba(210, 155, 165, .30);
-        }
-
-        .memory-button:active {
-            transform: scale(.97);
-        }
-
-        /*ゲーム情報*/
-
+        /* プレイ画面 */
         .game-area {
             display: none;
             width: 100%;
+            min-height: 0;
+            flex: 1 1 auto;
             flex-direction: column;
             align-items: center;
-            min-height: 0;
-            flex: 1;
+            justify-content: center;
+            gap: 5px;
         }
-
-        .game-area.active {
-            display: flex;
-        }
+        .game-area.active { display: flex; }
 
         .game-status {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin: 5px 0 13px;
+            display: grid;
+            flex: 0 0 auto;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            width: min(100%, 540px);
+            margin: 5px auto 8px;
         }
 
         .status-item {
-            min-width: 100px;
-            padding: 8px 17px;
-            background: rgba(210, 155, 165, .75);
-            border: 1px solid #f3e3e3;
-            border-radius: 14px;
+            min-width: 0;
+            padding: 8px 7px;
+            border: 1px solid rgba(220,190,195,.5);
+            border-radius: 15px;
+            background: rgba(255,255,255,.82);
+            box-shadow: 0 3px 12px rgba(130,100,100,.04);
             text-align: center;
         }
-
         .status-label {
             display: block;
-            font-size: 10px;
+            margin-bottom: 3px;
             color: var(--brown-light);
-            margin-bottom: 2px;
+            font-size: 10px;
         }
-
         .status-value {
-            font-size: 17px;
-            font-weight: 800;
             color: var(--brown);
+            font-size: clamp(15px, 1.8vw, 20px);
+            font-weight: 750;
+            font-variant-numeric: tabular-nums;
         }
 
-        /*カードボード*/
-
+        /* PC：4列×3行。画面の高さに合わせて全体を縮小 */
         .memory-board {
-            width: min(100%, 650px);
             display: grid;
+            flex: 0 1 auto;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: clamp(7px, 1.5vw, 13px);
-            margin: auto 0;
+            grid-template-rows: repeat(3, minmax(0, 1fr));
+            gap: clamp(7px, 1vw, 12px);
+            width: min(100%, 720px, 75svh);
+            aspect-ratio: 4 / 3;
+            margin: 0 auto;
             perspective: 1000px;
         }
 
         .memory-card {
             position: relative;
             width: 100%;
-            aspect-ratio: 1/1;
+            height: 100%;
             min-width: 0;
-            border: none;
+            min-height: 0;
             padding: 0;
+            border: 0;
+            border-radius: 17px;
             background: transparent;
             cursor: pointer;
             perspective: 700px;
@@ -274,11 +246,8 @@
             transition: transform .45s;
             transform-style: preserve-3d;
         }
-
         .memory-card.is-open .card-inner,
-        .memory-card.is-matched .card-inner {
-            transform: rotateY(180deg);
-        }
+        .memory-card.is-matched .card-inner { transform: rotateY(180deg); }
 
         .card-face {
             position: absolute;
@@ -290,659 +259,99 @@
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
         }
-
         .card-front {
-            background: linear-gradient(145deg, #fff, #f8e5e8);
-            border: 2px solid #f1d7dc;
-            box-shadow: 0 4px 10px rgba(160, 120, 120, .10);
-            color: #d6a4ae;
-            font-size: clamp(22px, 4vw, 34px);
-            transition: background .2s;
+            border: 1px solid #f0dfe1;
+            background: linear-gradient(145deg, #fff, #fcf3f3);
+            box-shadow: 0 3px 12px rgba(130,100,100,.05);
+            color: #d5a5ae;
+            font-size: clamp(22px, 3vw, 34px);
         }
-
-        .memory-card:hover:not(.is-open):not(.is-matched) .card-front {
-            background: #fbe8eb;
-        }
-
+        .memory-card:hover:not(.is-open):not(.is-matched) .card-front { background: #fbe8eb; }
         .card-back {
-            background: #fff;
-            border: 2px solid #f0dadd;
-            transform: rotateY(180deg);
             padding: 8px;
-            box-shadow: 0 4px 10px rgba(160, 120, 120, .08);
+            transform: rotateY(180deg);
+            border: 1px solid #f0dfe1;
+            background: #fff;
+            box-shadow: 0 3px 12px rgba(130,100,100,.05);
         }
-
-        .card-back img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
+        .card-back img { width: 100%; height: 100%; object-fit: contain; }
         .memory-card.is-matched .card-back {
             border-color: #d9c5a9;
             background: #fffaf0;
-            box-shadow: 0 0 0 3px rgba(218, 193, 155, .15);
         }
 
-        /*メッセージ*/
-
         .game-message {
-            min-height: 25px;
-            margin: 10px 0;
+            flex: 0 0 auto;
+            min-height: 19px;
+            margin: 3px 0;
             color: #b7838c;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             text-align: center;
         }
-
-        .game-controls {
-            display: flex;
-            gap: 10px;
-            margin: 3px 0 8px;
-        }
-
+        .game-controls { display: flex; flex: 0 0 auto; margin: 2px 0 4px; }
         .sub-button {
-            border: 1px solid #ead3d6;
-            background: rgba(255, 255, 255, .65);
-            color: var(--brown-light);
-            padding: 8px 20px;
+            padding: 8px 21px;
+            border: 1px solid #eadcdd;
             border-radius: 30px;
+            background: rgba(255,255,255,.8);
+            color: var(--brown-light);
             font-size: 12px;
             cursor: pointer;
         }
 
-        .sub-button:hover {
-            background: white;
-        }
-
-        /*クリア画面*/
-
+        /* クリア画面 */
         .clear-panel {
             display: none;
-            width: min(100%, 480px);
+            width: min(100%, 460px);
             margin: auto;
-            padding: 28px 20px;
-            border-radius: 26px;
-            background: rgba(255, 255, 255, .85);
-            box-shadow: 0 12px 35px rgba(160, 120, 120, .10);
+            padding: 22px 18px;
+            border-radius: 24px;
+            background: rgba(255,255,255,.9);
+            box-shadow: 0 10px 30px rgba(160,120,120,.08);
             text-align: center;
         }
+        .clear-panel.active { display: block; }
+        .clear-icon { margin-bottom: 6px; font-size: 36px; }
+        .clear-panel h2 { margin: 5px 0 8px; font-size: 22px; }
+        .clear-panel p { color: var(--brown-light); font-size: 13px; line-height: 1.7; }
+        .clear-result { display: flex; justify-content: center; gap: 25px; margin: 14px 0 18px; }
 
-        .clear-panel.active {
-            display: block;
-        }
-
-        .clear-icon {
-            font-size: 43px;
-            margin-bottom: 8px;
-        }
-
-        .clear-panel h2 {
-            font-size: 25px;
-            margin: 5px 0 10px;
-        }
-
-        .clear-panel p {
-            color: var(--brown-light);
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .clear-result {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin: 18px 0 22px;
-        }
-
-        /*スマートフォン*/
-        @media(max-width:600px) {
-            .memory-page {
-                padding: 12px 14px 8px;
-            }
-
-            .memory-header {
-                margin-bottom: 8px;
-            }
-
-            .memory-title {
-                margin-top: 3px;
-            }
-
-            .memory-description {
-                font-size: 12px;
-                margin-bottom: 8px;
-            }
-
-            .game-status {
-                gap: 6px;
-                margin: 3px 0 9px;
-            }
-
-            .status-item {
-                min-width: 0;
-                flex: 1;
-                padding: 7px 9px;
-            }
-
-            .status-value {
-                font-size: 15px;
-            }
-
-            .memory-board {
-                width: min(100%, 650px);
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 8px;
-                max-height: 48svh;
-            }
-
-            .memory-card {
-                aspect-ratio: 1.12/1;
-            }
-
-            .card-inner,
-            .card-face {
-                border-radius: 13px;
-            }
-
-            .game-message {
-                margin: 7px 0;
-                font-size: 12px;
-            }
-
-            .start-panel {
-                padding: 25px 18px;
-            }
-        }
-
-        /*高さが小さい画面*/
-        @media(max-height:650px) {
-            .memory-page {
-                padding-top: 8px;
-                padding-bottom: 5px;
-            }
-
-            .memory-header {
-                margin-bottom: 4px;
-            }
-
-            .memory-title {
-                font-size: 22px;
-                margin: 0;
-            }
-
-            .memory-description {
-                margin-bottom: 5px;
-                font-size: 11px;
-            }
-
-            .game-status {
-                margin: 2px 0 6px;
-            }
-
-            .memory-board {
-                max-height: 46svh;
-            }
-
-            .game-message {
-                margin: 5px 0;
-            }
-
-            .start-panel {
-                padding: 18px;
-            }
-
-            .start-decoration {
-                margin-bottom: 10px;
-            }
-
-            .decoration-card {
-                width: 52px;
-                height: 65px;
-            }
-        }
-
-        /* 共通ヘッダー */
-        .site-header {
-            position: relative;
-            z-index: 10;
-            flex: 0 0 auto;
-        }
-
-        /* 共通フッター */
-        .memory-footer {
-            position: relative;
-            z-index: 10;
-            flex: 0 0 auto;
-            width: 100%;
-            padding: 6px 12px;
-            text-align: center;
-        }
-
-        .memory-footer p {
-            margin: 0 0 3px;
-            font-size: 11px;
-        }
-
-        .memory-footer small {
-            font-size: 10px;
-        }
-
-        /* スマートフォン */
+        /* スマホ：3列×4行 */
         @media (max-width: 600px) {
-            .memory-page {
-                padding: 6px 12px;
-            }
-
-            .memory-footer {
-                padding: 5px 8px;
-            }
-        }
-
-        /* =====================================
-   FUNI MEMORY GAME - Soft Modern Design
-   ===================================== */
-
-        /* 画面全体：スクロールと高さの制約を改善 */
-        body {
-            height: auto;
-            min-height: 100svh;
-            overflow-x: hidden;
-            overflow-y: auto;
-        }
-
-        /* ゲーム本体 */
-        .memory-page {
-            flex: 1 0 auto;
-            min-height: 0;
-            overflow: visible;
-            padding: 20px 24px 28px;
-        }
-
-        /* メインコンテンツ */
-        .memory-content {
-            width: 100%;
-            max-width: 820px;
-            flex: 0 0 auto;
-            justify-content: flex-start;
-        }
-
-        /* タイトル */
-        .memory-title {
-            font-size: clamp(24px, 2.5vw, 32px);
-            font-weight: 750;
-            letter-spacing: 0.06em;
-            line-height: 1.4;
-            margin: 8px 0 4px;
-        }
-
-        /* 説明文 */
-        .memory-description {
-            font-size: 13px;
-            margin: 0 0 22px;
-            letter-spacing: 0.04em;
-        }
-
-        /* スコア表示 */
-        .game-status {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            width: min(100%, 540px);
-            gap: 12px;
-            margin: 14px auto 22px;
-        }
-
-        .status-item {
-            min-width: 0;
-            padding: 12px 10px;
-            background: rgba(255, 255, 255, 0.78);
-            border: 1px solid rgba(220, 190, 195, 0.45);
-            border-radius: 16px;
-            box-shadow: 0 4px 16px rgba(130, 100, 100, 0.045);
-        }
-
-        .status-label {
-            font-size: 11px;
-            color: #a28e85;
-            letter-spacing: 0.03em;
-            margin-bottom: 5px;
-        }
-
-        .status-value {
-            font-size: clamp(16px, 2vw, 20px);
-            font-weight: 750;
-            color: #806d64;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* ゲーム画面 */
-        .game-area {
-            flex: 0 0 auto;
-            width: 100%;
-        }
-
-        /* カード全体 */
-        .memory-board {
-            width: min(100%, 720px);
-            margin: 0 auto;
-            gap: clamp(10px, 1.5vw, 16px);
-        }
-
-        /* カード */
-        .memory-card {
-            aspect-ratio: 1 / 1;
-        }
-
-        /* カードの角丸 */
-        .card-inner,
-        .card-face {
-            border-radius: 20px;
-        }
-
-        /* カード裏面 */
-        .card-front {
-            background: linear-gradient(145deg,
-                    #ffffff 0%,
-                    #fcf3f3 100%);
-            border: 1px solid #f0dfe1;
-            box-shadow: 0 3px 12px rgba(130, 100, 100, 0.055);
-            color: #d5a5ae;
-        }
-
-        /* カードをめくったとき */
-        .card-back {
-            background: #ffffff;
-            border: 1px solid #f0dfe1;
-            box-shadow: 0 3px 12px rgba(130, 100, 100, 0.055);
-        }
-
-        /* カードにマウスを乗せたとき */
-        .memory-card:hover:not(.is-open):not(.is-matched) {
-            transform: translateY(-2px);
-        }
-
-        /* メッセージ */
-        .game-message {
-            margin: 18px 0 12px;
-            font-size: 13px;
-            letter-spacing: 0.04em;
-        }
-
-        /* もう一度ボタン */
-        .game-controls {
-            margin: 4px 0 12px;
-        }
-
-        .sub-button {
-            padding: 10px 24px;
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid #eadcdd;
-            border-radius: 30px;
-            color: #927d76;
-            transition: all 0.2s ease;
-        }
-
-        .sub-button:hover {
-            background: #ffffff;
-            border-color: #dfbdc3;
-            transform: translateY(-1px);
-        }
-
-        /* フッター */
-        .memory-footer {
-            padding: 14px 12px 18px;
-            background: rgba(255, 250, 247, 0.85);
-        }
-
-        /* スマートフォン */
-        @media (max-width: 600px) {
-
-            .memory-page {
-                padding: 14px 14px 20px;
-            }
-
-            .memory-content {
-                width: 100%;
-            }
-
-            .memory-title {
-                font-size: 25px;
-                margin: 8px 0 4px;
-            }
-
-            .game-status {
-                width: 100%;
-                gap: 7px;
-                margin: 12px auto 16px;
-            }
-
-            .status-item {
-                padding: 10px 5px;
-                border-radius: 13px;
-            }
-
-            .status-label {
-                font-size: 10px;
-            }
-
-            .status-value {
-                font-size: 15px;
-            }
-
+            .memory-page { padding: 5px 10px; }
+            .memory-title { margin: 2px 0; font-size: 23px; }
+            .memory-description { margin-bottom: 5px; font-size: 11px; }
+            .game-area { gap: 3px; }
+            .game-status { gap: 6px; width: 100%; margin: 4px auto 6px; }
+            .status-item { padding: 6px 3px; border-radius: 12px; }
+            .status-label { font-size: 9px; }
+            .status-value { font-size: 14px; }
             .memory-board {
-                width: 100%;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 10px;
-                max-height: none;
-            }
-
-            .memory-card {
-                aspect-ratio: 1 / 1;
-            }
-
-            .card-inner,
-            .card-face {
-                border-radius: 15px;
-            }
-
-            .game-message {
-                margin: 14px 0 10px;
-            }
-
-            .memory-footer {
-                padding: 12px 8px 16px;
-            }
-        }
-
-        /* 画面の高さが小さい場合 */
-        @media (max-height: 650px) {
-
-            .memory-page {
-                padding-top: 10px;
-                padding-bottom: 14px;
-            }
-
-            .game-status {
-                margin-top: 8px;
-                margin-bottom: 12px;
-            }
-
-            .memory-board {
-                max-height: none;
-            }
-        }
-
-        /* =================================
-   FUNI : FIXED SCREEN LAYOUT
-   ================================= */
-
-        /* 画面を固定 */
-        html,
-        body {
-            width: 100%;
-            height: 100%;
-            height: 100svh;
-            min-height: 0;
-            overflow: hidden !important;
-        }
-
-        body {
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* ヘッダーとフッターは固定サイズ */
-        .site-header {
-            flex: 0 0 auto;
-        }
-
-        .memory-footer {
-            flex: 0 0 auto;
-            padding: 8px 10px;
-        }
-
-        /* ゲーム本体 */
-        .memory-page {
-            flex: 1 1 0;
-            min-height: 0;
-            overflow: hidden !important;
-            padding: 8px 16px;
-        }
-
-        .memory-content {
-            flex: 1 1 auto;
-            min-height: 0;
-            justify-content: center;
-        }
-
-        /* タイトル */
-        .memory-title {
-            flex: 0 0 auto;
-            margin: 4px 0;
-            font-size: clamp(21px, 2.5vw, 30px);
-        }
-
-        /* スコア */
-        .game-status {
-            flex: 0 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            width: min(100%, 540px);
-            gap: 10px;
-            margin: 8px auto 12px;
-        }
-
-        .status-item {
-            min-width: 0;
-            padding: 9px 5px;
-        }
-
-        /* ゲーム画面 */
-        .game-area.active {
-            display: flex;
-            flex: 1 1 auto;
-            min-height: 0;
-            width: 100%;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* PC：4列×3行 */
-        .memory-board {
-            flex: 0 1 auto;
-            width: min(100%, 720px, calc((100svh - 300px) * 4 / 3));
-            max-height: calc(100svh - 300px);
-            aspect-ratio: 4 / 3;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            grid-template-rows: repeat(3, minmax(0, 1fr));
-            gap: clamp(7px, 1.2vw, 13px);
-            margin: 0 auto;
-        }
-
-        .memory-card {
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            aspect-ratio: auto;
-        }
-
-        .card-inner,
-        .card-face {
-            border-radius: 17px;
-        }
-
-        /* メッセージとボタン */
-        .game-message {
-            flex: 0 0 auto;
-            min-height: 20px;
-            margin: 5px 0;
-        }
-
-        .game-controls {
-            flex: 0 0 auto;
-            margin: 3px 0 5px;
-        }
-
-        /* クリア画面 */
-        .clear-panel.active {
-            display: block;
-            margin: auto;
-            flex: 0 0 auto;
-            max-height: 100%;
-            overflow: hidden;
-        }
-
-        /* スマートフォン：3列×4行 */
-        @media (max-width: 600px) {
-
-            .memory-page {
-                padding: 5px 12px;
-            }
-
-            .memory-title {
-                font-size: 23px;
-            }
-
-            .game-status {
-                width: 100%;
-                gap: 6px;
-                margin: 6px auto 9px;
-            }
-
-            .status-item {
-                padding: 7px 3px;
-            }
-
-            .status-label {
-                font-size: 9px;
-            }
-
-            .status-value {
-                font-size: 14px;
-            }
-
-            .memory-board {
-                width: min(100%, calc((100svh - 300px) * 0.75));
-                max-height: calc(100svh - 300px);
-                aspect-ratio: 3 / 4;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 grid-template-rows: repeat(4, minmax(0, 1fr));
-                gap: 8px;
+                width: min(100%, 420px, 45svh);
+                aspect-ratio: 3 / 4;
+                gap: 7px;
             }
+            .memory-card, .card-inner, .card-face { border-radius: 13px; }
+            .game-message { margin: 2px 0; font-size: 11px; }
+            .game-controls { margin: 1px 0 3px; }
+            .memory-footer { padding: 6px 8px; }
+            .start-panel { padding: 18px 14px; }
+            .start-decoration { margin-bottom: 10px; }
+            .decoration-card { width: 48px; height: 60px; }
+        }
 
-            .card-inner,
-            .card-face {
-                border-radius: 13px;
-            }
-
-            .game-message {
-                font-size: 11px;
-                margin: 4px 0;
-            }
-
-            .memory-footer {
-                padding: 6px 8px;
-            }
+        /* 高さが低い画面 */
+        @media (max-height: 700px) {
+            .memory-page { padding-top: 3px; padding-bottom: 3px; }
+            .memory-title { font-size: 21px; }
+            .game-status { margin-top: 2px; margin-bottom: 4px; }
+            .game-area { gap: 2px; }
+            .game-message { min-height: 16px; margin: 1px 0; }
+            .game-controls { margin: 0 0 2px; }
+            .memory-footer { padding-top: 4px; padding-bottom: 4px; }
         }
     </style>
 

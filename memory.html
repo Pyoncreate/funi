@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>ふにの絵合わせ｜FUNI MEMORY GAME</title>
-    <meta name="description content=" ふわふわなふにと遊ぶ、かわいい絵合わせゲーム">
+    <meta name="description" content=" ふわふわなふにと遊ぶ、かわいい絵合わせゲーム">
 
     <link rel="stylesheet" href="../css/style.css">
 
@@ -27,23 +27,40 @@
 
         body {
             margin: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            min-height: 0;
+
+            display: flex;
+            flex-direction: column;
+
             background:
                 radial-gradient(circle at 15% 15%, #fffafa 0, transparent 35%),
                 radial-gradient(circle at 85% 85%, #f9e5e8 0, transparent 35%),
                 var(--pink-pale);
+
             color: var(--brown);
             font-family: "Noto Sans JP", sans-serif;
+
             overflow: hidden;
         }
 
+
         .memory-page {
+            position: relative;
+            z-index: 1;
+
             width: 100%;
-            min-height: 100vh;
-            min-height: 100svh;
-            padding: 18px 24px 12px;
+            flex: 1 1 auto;
+            min-height: 0;
+
+            padding: 8px 24px;
+
             display: flex;
             flex-direction: column;
             align-items: center;
+            overflow: hidden;
         }
 
         /*へっだー*/
@@ -268,7 +285,7 @@
             inset: 0;
             display: flex;
             align-items: center;
-            justify-self: center;
+            justify-content: center;
             border-radius: 17px;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
@@ -342,7 +359,7 @@
 
         .clear-panel {
             display: none;
-            width: min(100% 480px);
+            width: min(100%, 480px);
             margin: auto;
             padding: 28px 20px;
             border-radius: 26px;
@@ -413,7 +430,7 @@
             }
 
             .memory-board {
-                width: min(100%, 430px);
+                width: min(100%, 650px);
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 8px;
                 max-height: 48svh;
@@ -484,25 +501,306 @@
                 height: 65px;
             }
         }
+
+        /* 共通ヘッダー */
+        .site-header {
+            position: relative;
+            z-index: 10;
+            flex: 0 0 auto;
+        }
+
+        /* 共通フッター */
+        .memory-footer {
+            position: relative;
+            z-index: 10;
+            flex: 0 0 auto;
+            width: 100%;
+            padding: 6px 12px;
+            text-align: center;
+        }
+
+        .memory-footer p {
+            margin: 0 0 3px;
+            font-size: 11px;
+        }
+
+        .memory-footer small {
+            font-size: 10px;
+        }
+
+        /* スマートフォン */
+        @media (max-width: 600px) {
+            .memory-page {
+                padding: 6px 12px;
+            }
+
+            .memory-footer {
+                padding: 5px 8px;
+            }
+        }
+
+        /* =====================================
+   FUNI MEMORY GAME - Soft Modern Design
+   ===================================== */
+
+        /* 画面全体：スクロールと高さの制約を改善 */
+        body {
+            height: auto;
+            min-height: 100svh;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* ゲーム本体 */
+        .memory-page {
+            flex: 1 0 auto;
+            min-height: 0;
+            overflow: visible;
+            padding: 20px 24px 28px;
+        }
+
+        /* メインコンテンツ */
+        .memory-content {
+            width: 100%;
+            max-width: 820px;
+            flex: 0 0 auto;
+            justify-content: flex-start;
+        }
+
+        /* タイトル */
+        .memory-title {
+            font-size: clamp(24px, 2.5vw, 32px);
+            font-weight: 750;
+            letter-spacing: 0.06em;
+            line-height: 1.4;
+            margin: 8px 0 4px;
+        }
+
+        /* 説明文 */
+        .memory-description {
+            font-size: 13px;
+            margin: 0 0 22px;
+            letter-spacing: 0.04em;
+        }
+
+        /* スコア表示 */
+        .game-status {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: min(100%, 540px);
+            gap: 12px;
+            margin: 14px auto 22px;
+        }
+
+        .status-item {
+            min-width: 0;
+            padding: 12px 10px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(220, 190, 195, 0.45);
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(130, 100, 100, 0.045);
+        }
+
+        .status-label {
+            font-size: 11px;
+            color: #a28e85;
+            letter-spacing: 0.03em;
+            margin-bottom: 5px;
+        }
+
+        .status-value {
+            font-size: clamp(16px, 2vw, 20px);
+            font-weight: 750;
+            color: #806d64;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ゲーム画面 */
+        .game-area {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+
+        /* カード全体 */
+        .memory-board {
+            width: min(100%, 720px);
+            margin: 0 auto;
+            gap: clamp(10px, 1.5vw, 16px);
+        }
+
+        /* カード */
+        .memory-card {
+            aspect-ratio: 1 / 1;
+        }
+
+        /* カードの角丸 */
+        .card-inner,
+        .card-face {
+            border-radius: 20px;
+        }
+
+        /* カード裏面 */
+        .card-front {
+            background: linear-gradient(145deg,
+                    #ffffff 0%,
+                    #fcf3f3 100%);
+            border: 1px solid #f0dfe1;
+            box-shadow: 0 3px 12px rgba(130, 100, 100, 0.055);
+            color: #d5a5ae;
+        }
+
+        /* カードをめくったとき */
+        .card-back {
+            background: #ffffff;
+            border: 1px solid #f0dfe1;
+            box-shadow: 0 3px 12px rgba(130, 100, 100, 0.055);
+        }
+
+        /* カードにマウスを乗せたとき */
+        .memory-card:hover:not(.is-open):not(.is-matched) {
+            transform: translateY(-2px);
+        }
+
+        /* メッセージ */
+        .game-message {
+            margin: 18px 0 12px;
+            font-size: 13px;
+            letter-spacing: 0.04em;
+        }
+
+        /* もう一度ボタン */
+        .game-controls {
+            margin: 4px 0 12px;
+        }
+
+        .sub-button {
+            padding: 10px 24px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #eadcdd;
+            border-radius: 30px;
+            color: #927d76;
+            transition: all 0.2s ease;
+        }
+
+        .sub-button:hover {
+            background: #ffffff;
+            border-color: #dfbdc3;
+            transform: translateY(-1px);
+        }
+
+        /* フッター */
+        .memory-footer {
+            padding: 14px 12px 18px;
+            background: rgba(255, 250, 247, 0.85);
+        }
+
+        /* スマートフォン */
+        @media (max-width: 600px) {
+
+            .memory-page {
+                padding: 14px 14px 20px;
+            }
+
+            .memory-content {
+                width: 100%;
+            }
+
+            .memory-title {
+                font-size: 25px;
+                margin: 8px 0 4px;
+            }
+
+            .game-status {
+                width: 100%;
+                gap: 7px;
+                margin: 12px auto 16px;
+            }
+
+            .status-item {
+                padding: 10px 5px;
+                border-radius: 13px;
+            }
+
+            .status-label {
+                font-size: 10px;
+            }
+
+            .status-value {
+                font-size: 15px;
+            }
+
+            .memory-board {
+                width: 100%;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+                max-height: none;
+            }
+
+            .memory-card {
+                aspect-ratio: 1 / 1;
+            }
+
+            .card-inner,
+            .card-face {
+                border-radius: 15px;
+            }
+
+            .game-message {
+                margin: 14px 0 10px;
+            }
+
+            .memory-footer {
+                padding: 12px 8px 16px;
+            }
+        }
+
+        /* 画面の高さが小さい場合 */
+        @media (max-height: 650px) {
+
+            .memory-page {
+                padding-top: 10px;
+                padding-bottom: 14px;
+            }
+
+            .game-status {
+                margin-top: 8px;
+                margin-bottom: 12px;
+            }
+
+            .memory-board {
+                max-height: none;
+            }
+        }
     </style>
+
+
 
 </head>
 
 <body>
+    <header class="site-header">
+
+        <a href="../" class="site-logo">
+            ふに
+        </a>
+
+        <nav class="site-nav" aria-label="サイト内メニュー">
+            <a href="/funi/#about">ふにとは</a>
+            <a href="/funi/#play">ふにとあそぼう</a>
+            <a href="/funi/#stickers">LINEスタンプ</a>
+        </nav>
+
+    </header>
+
 
     <main class="memory-page">
 
-        <header class="memory-header">
-            <span class="memory-logo">FUNI MEMORY GAME</span>
-            <a href="../index.html#play" class="memory-home">
-                ←　もどる
-            </a>
-        </header>
+
 
         <section class="memory-content">
 
             <h1 class="memory-title">ふにの絵合わせ</h1>
-            <p class="memory-description">
+            <p class="memory-description" id="memoryDescription">
                 同じ絵柄のふにを見つけてね
             </p>
 
@@ -599,6 +897,12 @@
 
     </main>
 
+    <!-- 共通フッター -->
+    <footer class="footer memory-footer">
+        <p>ふわふわ、のんびり。ふにの暮らし。</p>
+        <small>&copy; 2026 pyoncreate</small>
+    </footer>
+
     <script>
         const images = [
             "images/funi-01.png",
@@ -622,6 +926,7 @@
         const pairCount = document.getElementById("pairCount");
         const moveCount = document.getElementById("moveCount");
         const timer = document.getElementById("timer");
+        const memoryDescription = document.getElementById("memoryDescription");
 
         let firstCard = null;
         let secondCard = null;
@@ -655,6 +960,7 @@
             startPanel.style.display = "none";
             clearPanel.classList.remove("active");
             gameArea.classList.add("active");
+            memoryDescription.style.display = "none";
 
             const cards = [...images, ...images];
 
@@ -776,6 +1082,7 @@
 
             gameArea.classList.remove("active");
             clearPanel.classList.add("active");
+            memoryDescription.style.display = "none";
 
             document.getElementById("finalMoves").textContent = moves;
             document.getElementById("finalTime").textContent =

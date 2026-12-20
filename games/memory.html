@@ -771,6 +771,179 @@
                 max-height: none;
             }
         }
+
+        /* =================================
+   FUNI : FIXED SCREEN LAYOUT
+   ================================= */
+
+        /* 画面を固定 */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            height: 100svh;
+            min-height: 0;
+            overflow: hidden !important;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ヘッダーとフッターは固定サイズ */
+        .site-header {
+            flex: 0 0 auto;
+        }
+
+        .memory-footer {
+            flex: 0 0 auto;
+            padding: 8px 10px;
+        }
+
+        /* ゲーム本体 */
+        .memory-page {
+            flex: 1 1 0;
+            min-height: 0;
+            overflow: hidden !important;
+            padding: 8px 16px;
+        }
+
+        .memory-content {
+            flex: 1 1 auto;
+            min-height: 0;
+            justify-content: center;
+        }
+
+        /* タイトル */
+        .memory-title {
+            flex: 0 0 auto;
+            margin: 4px 0;
+            font-size: clamp(21px, 2.5vw, 30px);
+        }
+
+        /* スコア */
+        .game-status {
+            flex: 0 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: min(100%, 540px);
+            gap: 10px;
+            margin: 8px auto 12px;
+        }
+
+        .status-item {
+            min-width: 0;
+            padding: 9px 5px;
+        }
+
+        /* ゲーム画面 */
+        .game-area.active {
+            display: flex;
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* PC：4列×3行 */
+        .memory-board {
+            flex: 0 1 auto;
+            width: min(100%, 720px, calc((100svh - 300px) * 4 / 3));
+            max-height: calc(100svh - 300px);
+            aspect-ratio: 4 / 3;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-rows: repeat(3, minmax(0, 1fr));
+            gap: clamp(7px, 1.2vw, 13px);
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            aspect-ratio: auto;
+        }
+
+        .card-inner,
+        .card-face {
+            border-radius: 17px;
+        }
+
+        /* メッセージとボタン */
+        .game-message {
+            flex: 0 0 auto;
+            min-height: 20px;
+            margin: 5px 0;
+        }
+
+        .game-controls {
+            flex: 0 0 auto;
+            margin: 3px 0 5px;
+        }
+
+        /* クリア画面 */
+        .clear-panel.active {
+            display: block;
+            margin: auto;
+            flex: 0 0 auto;
+            max-height: 100%;
+            overflow: hidden;
+        }
+
+        /* スマートフォン：3列×4行 */
+        @media (max-width: 600px) {
+
+            .memory-page {
+                padding: 5px 12px;
+            }
+
+            .memory-title {
+                font-size: 23px;
+            }
+
+            .game-status {
+                width: 100%;
+                gap: 6px;
+                margin: 6px auto 9px;
+            }
+
+            .status-item {
+                padding: 7px 3px;
+            }
+
+            .status-label {
+                font-size: 9px;
+            }
+
+            .status-value {
+                font-size: 14px;
+            }
+
+            .memory-board {
+                width: min(100%, calc((100svh - 300px) * 0.75));
+                max-height: calc(100svh - 300px);
+                aspect-ratio: 3 / 4;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-rows: repeat(4, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .card-inner,
+            .card-face {
+                border-radius: 13px;
+            }
+
+            .game-message {
+                font-size: 11px;
+                margin: 4px 0;
+            }
+
+            .memory-footer {
+                padding: 6px 8px;
+            }
+        }
     </style>
 
 
